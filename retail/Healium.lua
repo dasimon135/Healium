@@ -338,6 +338,7 @@ function Healium_OnLoad(frame)
 	HealiumFrame:RegisterEvent("SPELLS_CHANGED")
 	HealiumFrame:RegisterEvent("UNIT_HEALTH")
 	HealiumFrame:RegisterEvent("UNIT_MAXHEALTH")
+	HealiumFrame:RegisterEvent("UNIT_PET")
 	HealiumFrame:RegisterEvent("PET_BATTLE_OPENING_START")
 	HealiumFrame:RegisterEvent("PET_BATTLE_CLOSE")
 	HealiumFrame:RegisterEvent("UNIT_SPELLCAST_SENT")	
@@ -475,6 +476,19 @@ function Healium_UpdateUnitHealth(unitName, NamePlate)
 		end
 	else
 		UpdateHealthBar(NamePlate)
+	end
+end
+
+local function Healium_UpdatePetHealth()
+	for unitName, frames in pairs(Healium_Units) do
+		local isPetUnit = type(unitName) == "string" and
+			(unitName == "pet" or unitName:match("^partypet%d+$") or unitName:match("^raidpet%d+$"))
+
+		if isPetUnit then
+			for _, frame in pairs(frames) do
+				Healium_UpdateUnitHealth(unitName, frame)
+			end
+		end
 	end
 end
 
@@ -1591,6 +1605,14 @@ function Healium_OnEvent(frame, event, ...)
 				Healium_UpdateUnitHealth(arg1, v)
 			end
 		end
+		return
+	end
+
+	if event == "UNIT_PET" then
+		-- The secure pet header also handles UNIT_PET. Defer until its unit
+		-- assignments are updated, then refresh pets even when a new pet reuses
+		-- the same unit token and no subsequent health event is sent.
+		C_Timer.After(0, Healium_UpdatePetHealth)
 		return
 	end
 

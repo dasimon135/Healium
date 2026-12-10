@@ -59,6 +59,11 @@ local PlayerBuffAuraAliases = {
 	[115151] = { 119611 }, -- Renewing Mist: cast spell and applied HoT use different IDs
 	[121536] = { 121557 }, -- Angelic Feather: cast spell and applied speed buff use different IDs
 }
+local ForeverPlayerBuffAuraAliases = {
+	[401859] = { 401877 },   -- Prayer of Mending, rank 1
+	[1240826] = { 1240848 }, -- Prayer of Mending, rank 2
+	[1240827] = { 1240849 }, -- Prayer of Mending, rank 3
+}
 local AuraContainersReported = false
 local AuraContainerFailureReported = false
 local AuraContainersAvailable
@@ -192,6 +197,7 @@ local function BuildPlayerBuffSpellFilter()
 		if not spellID then return end
 		includeSpellIDs[spellID] = true
 		local auraAliases = PlayerBuffAuraAliases[spellID]
+			or (Healium_IsForever and ForeverPlayerBuffAuraAliases[spellID])
 		if auraAliases then
 			for _, auraSpellID in ipairs(auraAliases) do includeSpellIDs[auraSpellID] = true end
 		end
@@ -1016,6 +1022,9 @@ end
 function HealiumUnitFrames_Button_OnShow(frame)
 	-- Keyed by frame so OnHide can actually remove it again.
 	Healium_ShownFrames[frame] = true
+	if frame.TargetUnit then
+		Healium_UpdateUnitHealth(frame.TargetUnit, frame)
+	end
 end	
 
 function HealiumUnitFrames_Button_OnHide(frame)

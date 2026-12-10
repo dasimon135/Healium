@@ -80,7 +80,7 @@ local function InitForeverClassSpells(class)
 		AddSpell(596)   -- Prayer of Healing
 		AddSpell(2060)  -- Greater Heal
 		AddSpell(32546) -- Binding Heal
-		AddSpell(33076) -- Prayer of Mending
+		AddSpell(401859) -- Prayer of Mending
 		AddSpell(47540) -- Penance
 		AddSpell(528)   -- Cure Disease
 		AddSpell(552)   -- Abolish Disease
@@ -105,7 +105,7 @@ local function InitForeverClassSpells(class)
 		AddSpell(331)   -- Healing Wave
 		AddSpell(8004)  -- Lesser Healing Wave
 		AddSpell(1064)  -- Chain Heal
-		AddSpell(61295) -- Riptide
+		AddSpell(408521) -- Riptide
 		AddSpell(526)   -- Cure Poison
 		AddSpell(2870)  -- Cure Disease
 		AddSpell(2008)  -- Ancestral Spirit

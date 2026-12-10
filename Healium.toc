@@ -1,6 +1,7 @@
-## Interface: 120105
+## Interface: 120107
 ## Title: Healium
 ## Notes: A healing user-interface addon that provides up to 15 customizable buttons next to each party or raid members name.  Based on FB Healbox.
+## Category: Healing
 ## SavedVariables: HealiumGlobal
 ## SavedVariablesPerCharacter: Healium
 ## Globe: check-classic
